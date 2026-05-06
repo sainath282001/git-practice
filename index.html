@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agile Sprint Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Agile Web Project</p>
+          <h1>Agile Sprint Board</h1>
+          <p class="hero-copy">
+            Organize user stories, monitor sprint progress, and move work across
+            backlog, in progress, and done.
+          </p>
+        </div>
+        <div class="hero-stats" id="hero-stats">
+          <article>
+            <span class="stat-label">Stories</span>
+            <strong id="stat-total">0</strong>
+          </article>
+          <article>
+            <span class="stat-label">Completed</span>
+            <strong id="stat-done">0</strong>
+          </article>
+          <article>
+            <span class="stat-label">Sprint progress</span>
+            <strong id="stat-progress">0%</strong>
+          </article>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel form-panel">
+          <div class="panel-heading">
+            <h2>Add user story</h2>
+            <p>Create tasks for the sprint board in a few seconds.</p>
+          </div>
+
+          <form id="task-form" class="task-form">
+            <label>
+              Story title
+              <input type="text" id="title" name="title" required maxlength="60" />
+            </label>
+
+            <label>
+              Description
+              <textarea
+                id="description"
+                name="description"
+                rows="4"
+                maxlength="180"
+                placeholder="Describe the user story or task"
+              ></textarea>
+            </label>
+
+            <div class="form-grid">
+              <label>
+                Story points
+                <input
+                  type="number"
+                  id="points"
+                  name="points"
+                  min="1"
+                  max="13"
+                  value="3"
+                  required
+                />
+              </label>
+
+              <label>
+                Priority
+                <select id="priority" name="priority">
+                  <option value="High">High</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </label>
+
+              <label>
+                Assignee
+                <input
+                  type="text"
+                  id="assignee"
+                  name="assignee"
+                  maxlength="30"
+                  placeholder="Team member"
+                />
+              </label>
+
+              <label>
+                Status
+                <select id="status" name="status">
+                  <option value="backlog">Backlog</option>
+                  <option value="in-progress">In Progress</option>
+                  <option value="done">Done</option>
+                </select>
+              </label>
+            </div>
+
+            <button type="submit" class="primary-btn">Add to sprint</button>
+          </form>
+        </section>
+
+        <section class="panel board-panel">
+          <div class="panel-heading board-heading">
+            <div>
+              <h2>Sprint board</h2>
+              <p>Move stories between columns as work advances.</p>
+            </div>
+            <button id="reset-board" class="ghost-btn" type="button">
+              Reset sample board
+            </button>
+          </div>
+
+          <div class="board-columns">
+            <section class="column" data-column="backlog">
+              <div class="column-heading">
+                <h3>Backlog</h3>
+                <span id="count-backlog">0</span>
+              </div>
+              <div id="backlog-list" class="task-list" aria-live="polite"></div>
+            </section>
+
+            <section class="column" data-column="in-progress">
+              <div class="column-heading">
+                <h3>In Progress</h3>
+                <span id="count-in-progress">0</span>
+              </div>
+              <div id="in-progress-list" class="task-list" aria-live="polite"></div>
+            </section>
+
+            <section class="column" data-column="done">
+              <div class="column-heading">
+                <h3>Done</h3>
+                <span id="count-done">0</span>
+              </div>
+              <div id="done-list" class="task-list" aria-live="polite"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="task-card-template">
+      <article class="task-card">
+        <div class="task-topline">
+          <span class="priority-badge"></span>
+          <span class="story-points"></span>
+        </div>
+        <h4 class="task-title"></h4>
+        <p class="task-description"></p>
+        <dl class="task-meta">
+          <div>
+            <dt>Assignee</dt>
+            <dd class="task-assignee"></dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd class="task-status"></dd>
+          </div>
+        </dl>
+        <div class="task-actions">
+          <button type="button" class="ghost-btn move-left">Move left</button>
+          <button type="button" class="primary-btn move-right">Move right</button>
+          <button type="button" class="danger-btn delete-task">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
