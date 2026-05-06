@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Detail | Startup Sprint Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell" id="event-detail-page">
+      <header class="hero">
+        <div class="hero-copy">
+          <a class="back-link" href="index.html">&larr; Back to events</a>
+          <p class="eyebrow">Featured Event</p>
+          <h1>Startup Sprint Showcase 2026</h1>
+          <p class="hero-description">
+            Meet student founders, agile product teams, and local mentors for
+            an evening of live demos, pitch feedback, and networking. This
+            session is designed for project teams who want to validate ideas,
+            learn from real delivery stories, and meet collaborators for future
+            builds.
+          </p>
+          <div class="hero-tags">
+            <span class="tag">Product Demo</span>
+            <span class="tag">Networking</span>
+            <span class="tag">Agile Delivery</span>
+            <span class="tag">Student Community</span>
+          </div>
+        </div>
+
+        <div class="interaction-card panel">
+          <p class="mini-label">Real-time response</p>
+          <div class="reaction-row">
+            <button
+              id="like-button"
+              class="icon-button"
+              type="button"
+              aria-pressed="false"
+            >
+              <span id="heart-icon" class="heart-icon" aria-hidden="true"
+                >&#9825;</span
+              >
+              <span id="like-button-text">Like event</span>
+            </button>
+            <div class="metric-pill">
+              <strong id="like-count">0</strong>
+              <span>likes</span>
+            </div>
+          </div>
+          <p id="like-feedback" class="help-text">
+            Tap the heart to save this event to your favorites.
+          </p>
+        </div>
+      </header>
+
+      <main class="detail-layout">
+        <section class="main-column">
+          <article class="panel">
+            <div class="section-heading">
+              <h2>Full event description</h2>
+              <span class="section-pill">3 sessions</span>
+            </div>
+            <div class="event-description">
+              <p>
+                Startup Sprint Showcase 2026 brings together agile web teams
+                from across campus to present working products, share lessons
+                from sprint retrospectives, and receive feedback from judges
+                with startup, design, and engineering backgrounds.
+              </p>
+              <p>
+                Attendees will watch short product demonstrations, explore how
+                teams handled backlog prioritization and user testing, and join
+                a guided Q&amp;A focused on delivery challenges, scope control,
+                and team communication. The event is ideal for students
+                finishing a capstone, building a portfolio project, or
+                preparing for an internship showcase.
+              </p>
+              <p>
+                A networking mixer follows the presentations, giving
+                participants time to connect with mentors and other builders.
+                Seating is limited to keep the session interactive, so the join
+                button updates availability in real time.
+              </p>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="section-heading">
+              <h2>Session breakdown</h2>
+              <span class="section-pill">Live agenda</span>
+            </div>
+            <div class="schedule-list">
+              <div class="schedule-item">
+                <span class="schedule-time">6:30 PM</span>
+                <div>
+                  <h3>Doors open &amp; registration</h3>
+                  <p>
+                    Check in, pick up your name tag, and meet facilitators.
+                  </p>
+                </div>
+              </div>
+              <div class="schedule-item">
+                <span class="schedule-time">7:00 PM</span>
+                <div>
+                  <h3>Team demos &amp; agile walkthroughs</h3>
+                  <p>
+                    Project teams present product outcomes, sprint goals, and
+                    lessons learned from user feedback.
+                  </p>
+                </div>
+              </div>
+              <div class="schedule-item">
+                <span class="schedule-time">8:20 PM</span>
+                <div>
+                  <h3>Networking &amp; mentor feedback</h3>
+                  <p>
+                    Ask questions, connect with peers, and gather ideas for
+                    next iterations.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <aside class="sidebar">
+          <article class="overview-card">
+            <div class="section-heading">
+              <h2>Event details</h2>
+              <span id="sold-out-badge" class="status-badge sold-out is-hidden"
+                >Sold Out</span
+              >
+            </div>
+
+            <dl class="meta-copy">
+              <div>
+                <dt>Date</dt>
+                <dd>Saturday, 18 July 2026</dd>
+              </div>
+              <div>
+                <dt>Time</dt>
+                <dd>6:30 PM - 9:30 PM</dd>
+              </div>
+              <div>
+                <dt>Location</dt>
+                <dd>Innovation Hub Auditorium, City Campus</dd>
+              </div>
+              <div>
+                <dt>Capacity</dt>
+                <dd>
+                  <span id="attendee-count">0</span>/<span id="capacity-limit"
+                    >0</span
+                  >
+                  joined
+                </dd>
+              </div>
+            </dl>
+
+            <div class="availability-row">
+              <span id="availability-label" class="status-badge warning"
+                >Loading availability...</span
+              >
+            </div>
+
+            <p id="join-feedback" class="help-text">
+                Join the event to reserve your place.
+            </p>
+
+            <button id="join-button" class="primary-btn" type="button">
+              Join Event
+            </button>
+          </article>
+
+          <article class="payid-card">
+            <div class="payid-header">
+              <p class="mini-label">PayID / Bank Transfer</p>
+              <h2>Payment instructions</h2>
+              <p>
+                Reserve your seat with a bank transfer and use the exact
+                reference below so the organizers can match your booking.
+              </p>
+            </div>
+
+            <div class="payment-highlight">
+              <span>PayID</span>
+              <strong>events@startupshowcase.org</strong>
+            </div>
+
+            <div class="bank-grid">
+              <article>
+                <span>Account name</span>
+                <strong>Startup Showcase Events</strong>
+              </article>
+              <article>
+                <span>Bank</span>
+                <strong>Commonwealth Bank</strong>
+              </article>
+              <article>
+                <span>BSB</span>
+                <strong>062-418</strong>
+              </article>
+              <article>
+                <span>Account number</span>
+                <strong>10293847</strong>
+              </article>
+              <article>
+                <span>Transfer amount</span>
+                <strong>AUD 15.00</strong>
+              </article>
+              <article>
+                <span>Reference</span>
+                <strong>SHOWCASE-TEAM</strong>
+              </article>
+            </div>
+
+            <ol class="payment-steps">
+              <li>Send the transfer using the PayID or bank details above.</li>
+              <li>Use <strong>SHOWCASE-TEAM</strong> as your transfer reference.</li>
+              <li>Bring the transfer confirmation to check-in if requested.</li>
+            </ol>
+          </article>
+
+          <article class="status-card">
+            <div class="section-heading">
+              <h2>Live update</h2>
+              <span class="section-pill">UI feedback</span>
+            </div>
+            <p id="live-status" class="live-status">
+              The event page is ready for interactions.
+            </p>
+          </article>
+        </aside>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="jquery.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
